@@ -25,7 +25,6 @@ extern "C" {
 #endif
 #include "fconfig.h"
 
-
 // ========================================================================
 //  =--- Defines ---=   
 
@@ -79,17 +78,17 @@ extern "C" {
 // ========================================================================
 //  =--- Typedefs ---=   
 
-typedef struct ExponentialMovingAverageFilter_s EFilter_t;
+typedef struct ExponentialMovingAverageFilter_s EWMA_Filter_t;
 
 // ========================================================================
 //  =--- Public Functions Declarations ---=   
 
-EFilter_t* EWMA_Create  (uint8_t alpha);
-uint16_t  EWMA_GetValue (const EFilter_t* filter);
-void      EWMA_Update   (EFilter_t* filter, uint16_t sample);
-void      EWMA_SetAlpha (EFilter_t* filter, uint8_t newAlpha);
-void      EWMA_Reset    (EFilter_t* filter);
-void      EWMA_Release  (EFilter_t** filter);
+EWMA_Filter_t* EWMA_Create   (uint8_t alpha);
+uint16_t       EWMA_GetValue (const EWMA_Filter_t* filter);
+void           EWMA_Update   (EWMA_Filter_t* filter, uint16_t sample);
+void           EWMA_SetAlpha (EWMA_Filter_t* filter, uint8_t newAlpha);
+void           EWMA_Reset    (EWMA_Filter_t* filter);
+void           EWMA_Release  (EWMA_Filter_t** filter);
 
 #ifdef __cplusplus
 }

@@ -50,8 +50,8 @@ struct SimpleMovingAverageFilter_s {
 
 // ========================================================================
 
-// Static instances of Filter_t
-static Filter_t s_filters[MAX_FILTERS]; 
+// Static instances of SMA_Filter_t
+static SMA_Filter_t s_filters[MAX_FILTERS];
 
 // ========================================================================
 
@@ -64,7 +64,7 @@ static Filter_t s_filters[MAX_FILTERS];
 
 /// @brief Initializes the filter structure.
 /// @param filter Pointer to the filter instance.
-void SMAF_Init(Filter_t *filter) 
+void SMAF_Init(SMA_Filter_t *filter)
 {
     uint8_t i;
 
@@ -86,7 +86,7 @@ void SMAF_Init(Filter_t *filter)
 
 /// @brief Resets the filter, reinitializing all internal members.
 /// @param filter Pointer to the filter instance.
-void SMAF_Reset(Filter_t *filter)
+void SMAF_Reset(SMA_Filter_t *filter)
 {
     if(filter == NULL) 
         return;
@@ -99,8 +99,8 @@ void SMAF_Reset(Filter_t *filter)
 //  =--- SMAF_Create Function ---=
 
 /// @brief Retrieves an available filter instance.
-/// @returns `Filter_t*` - Pointer to an available `Filter_t` instance, or NULL if all instances are in use.
-Filter_t* SMAF_Create(void) 
+/// @returns `SMA_Filter_t*` - Pointer to an available `SMA_Filter_t` instance, or NULL if all instances are in use.
+SMA_Filter_t* SMAF_Create(void)
 {
     uint8_t i;
 
@@ -123,7 +123,7 @@ Filter_t* SMAF_Create(void)
 /// @brief Updates the filter with a new sample.
 /// @param filter Pointer to the filter instance.
 /// @param sample New sample value.
-void SMAF_Update(Filter_t *filter, uint16_t sample) 
+void SMAF_Update(SMA_Filter_t *filter, uint16_t sample)
 {
     if(filter == NULL || !filter->isInitialized_)
         return;
@@ -144,7 +144,7 @@ void SMAF_Update(Filter_t *filter, uint16_t sample)
 /// @brief Retrieves the filtered analog value.
 /// @param filter Pointer to the filter instance.
 /// @returns `uint16_t` The current filtered ADC value.
-uint16_t SMAF_GetValue(const Filter_t *filter) 
+uint16_t SMAF_GetValue(const SMA_Filter_t *filter)
 {
     return (filter != NULL && filter->isInitialized_) ? filter->value_ : 0;
 
@@ -155,7 +155,7 @@ uint16_t SMAF_GetValue(const Filter_t *filter)
 
 /// @brief Marks a filter instance as available for reuse and invalidates the caller's pointer.
 /// @param filter Pointer to the filter instance. The pointer will be set to NULL after release.
-void SMAF_Release(Filter_t **filter)
+void SMAF_Release(SMA_Filter_t **filter)
 {
     if(filter == NULL || *filter == NULL)
         return;
