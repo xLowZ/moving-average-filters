@@ -136,17 +136,17 @@ extern "C" {
 //  =--- Typedefs ---=   
 // ========================================================================
 
-typedef struct SimpleMovingAverageFilter_s Filter_t;
+typedef struct SimpleMovingAverageFilter_s SMA_Filter_t;
 
 // ========================================================================
 //  =--- Public Functions Declarations ---=   
 // ========================================================================
 
-Filter_t* SMAF_Create   (void);
-uint16_t  SMAF_GetValue (const Filter_t* filter);
-void      SMAF_Update   (Filter_t* filter, uint16_t sample);
-void      SMAF_Reset    (Filter_t* filter);
-void      SMAF_Release  (Filter_t** filter);
+SMA_Filter_t* SMAF_Create   (void);
+uint16_t      SMAF_GetValue (const SMA_Filter_t* filter);
+void          SMAF_Update   (SMA_Filter_t* filter, uint16_t sample);
+void          SMAF_Reset    (SMA_Filter_t* filter);
+void          SMAF_Release  (SMA_Filter_t** filter);
 
 #ifdef __cplusplus
 }

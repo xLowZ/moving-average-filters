@@ -39,8 +39,8 @@ struct ExponentialMovingAverageFilter_s {
 
 // ========================================================================
 
-// Static instances of EFilter_t
-static EFilter_t s_filters[MAX_FILTERS]; 
+// Static instances of EWMA_Filter_t
+static EWMA_Filter_t s_filters[MAX_FILTERS];
 
 // ========================================================================
 
@@ -58,7 +58,7 @@ static EFilter_t s_filters[MAX_FILTERS];
 ///   - 0: Maximum smoothing (slow response)
 ///
 ///   - 255: No smoothing (output = input)
-void EWMA_Init(EFilter_t *filter, uint8_t alpha) 
+void EWMA_Init(EWMA_Filter_t *filter, uint8_t alpha)
 {
     if(filter == NULL) 
         return;
@@ -74,7 +74,7 @@ void EWMA_Init(EFilter_t *filter, uint8_t alpha)
 
 /// @brief Resets the filter, reinitializing all internal members.
 /// @param filter Pointer to the filter instance.
-void EWMA_Reset(EFilter_t *filter)
+void EWMA_Reset(EWMA_Filter_t *filter)
 {
     if(filter == NULL) 
         return;
@@ -98,8 +98,8 @@ void EWMA_Reset(EFilter_t *filter)
 ///         - 192: Light filtering, fast response.
 ///
 ///         - 64: Strong filtering, slow response.
-/// @returns `EFilter_t*` - Pointer to an available `EFilter_t` instance, or NULL if all instances are in use.
-EFilter_t* EWMA_Create(uint8_t alpha) 
+/// @returns `EWMA_Filter_t*` - Pointer to an available `EWMA_Filter_t` instance, or NULL if all instances are in use.
+EWMA_Filter_t* EWMA_Create(uint8_t alpha)
 {
     uint8_t i;
 
@@ -123,7 +123,7 @@ EFilter_t* EWMA_Create(uint8_t alpha)
 /// @brief Updates the filter with a new sample.
 /// @param filter Pointer to the filter instance.
 /// @param sample New sample value.
-void EWMA_Update(EFilter_t *filter, uint16_t sample)
+void EWMA_Update(EWMA_Filter_t *filter, uint16_t sample)
 {
     uint32_t term1, term2;
 
@@ -133,19 +133,8 @@ void EWMA_Update(EFilter_t *filter, uint16_t sample)
     term1 = (uint32_t)filter->alpha_ * sample;        
     term2 = (uint32_t)(255 - filter->alpha_) * filter->value_; 
 
-    // EWMA formula: value = (alpha * sample + (255 - alpha) * value) / 256
-    // filter->value_ = (uint16_t)((term1 + term2) >> 8);
-
-    // EWMA formula with rounding: value = (alpha * sample + (255 - alpha) * value) / 256
+    // EWMA formula with rounding(+128): value = (alpha * sample + (255 - alpha) * value) / 256
     filter->value_ = (uint16_t)(((term1 + term2) + 128) >> 8);
-
-    /*
-        // EWMA formula: value = (alpha * sample + (255 - alpha) * value) / 256
-        filter->value_ = (uint16_t) (
-            ((uint32_t)filter->alpha_ * sample + (uint32_t)(255 - filter->alpha_) * filter->value_) >> 8 
-        ); 
-    */
-
 
 } // end EWMA_Update
 
@@ -155,7 +144,7 @@ void EWMA_Update(EFilter_t *filter, uint16_t sample)
 /// @brief Retrieves the filtered analog value.
 /// @param filter Pointer to the filter instance.
 /// @returns `uint16_t` The current filtered ADC value.
-uint16_t EWMA_GetValue(const EFilter_t *filter) 
+uint16_t EWMA_GetValue(const EWMA_Filter_t *filter)
 {
     return (filter != NULL && filter->isInitialized_) ? filter->value_ : 0;
 
@@ -168,7 +157,7 @@ uint16_t EWMA_GetValue(const EFilter_t *filter)
 /// @brief Retrieves the filtered analog value.
 /// @param filter Pointer to the filter instance.
 /// @returns `uint16_t` The current filtered ADC value.
-void EWMA_SetAlpha(EFilter_t *filter, uint8_t newAlpha)
+void EWMA_SetAlpha(EWMA_Filter_t *filter, uint8_t newAlpha)
 {
     if(filter == NULL)
         return;
@@ -182,7 +171,7 @@ void EWMA_SetAlpha(EFilter_t *filter, uint8_t newAlpha)
 
 /// @brief Marks a filter instance as available for reuse and invalidates the caller's pointer.
 /// @param filter Pointer to the filter instance. The pointer will be set to NULL after release.
-void EWMA_Release(EFilter_t **filter)
+void EWMA_Release(EWMA_Filter_t **filter)
 {
     if(filter == NULL || *filter == NULL)
         return;

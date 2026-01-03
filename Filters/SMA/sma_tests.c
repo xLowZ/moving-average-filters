@@ -10,7 +10,7 @@ void test_sma_filter(void)
 {
     int i;
     /* Test initialization */
-    Filter_t* filter = SMAF_Create();
+    SMA_Filter_t* filter = SMAF_Create();
     TEST("SMA Creation", filter != NULL);
     
     /* Test with constant input (should converge to that value) */
@@ -35,7 +35,7 @@ void test_sma_filter(void)
 void test_sma_edge_cases(void) 
 {
     int i;
-    Filter_t* filter = SMAF_Create();
+    SMA_Filter_t* filter = SMAF_Create();
     
     /* Test null pointer handling */
     SMAF_Update(NULL, 100);
@@ -57,7 +57,7 @@ void test_sma_math(void)
     int i, value, expected;
     int sum = 0;
 
-    Filter_t* filter = SMAF_Create();
+    SMA_Filter_t* filter = SMAF_Create();
     
     /* Fill with known values */
     for(i = 0; i < FILTER_WINDOW_SIZE; i++) 
@@ -80,7 +80,7 @@ void test_sma_math(void)
 
 void test_sma_release(void)
 {
-    Filter_t* filter = SMAF_Create();
+    SMA_Filter_t* filter = SMAF_Create();
     
     /* Ensure filter is created */
     TEST("SMA Filter Created Before Release", filter != NULL);
@@ -101,7 +101,7 @@ void test_sma_release(void)
     TEST("SMA GetValue After Release", SMAF_GetValue(filter) == 0);
 
     /* Ensure we can create a new filter after releasing one */
-    Filter_t* new_filter = SMAF_Create();
+    SMA_Filter_t* new_filter = SMAF_Create();
     TEST("SMA Reuse After Release", new_filter != NULL);
 
     SMAF_Release(&new_filter);

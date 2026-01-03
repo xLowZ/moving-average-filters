@@ -225,7 +225,7 @@ void adcInit(uint8_t channel)
 //  =--- SMA Struct Test ---=   
 void SMAST(void)
 {
-  SFilter_t* smaFilter = SMAF_Create();
+  SMA_Filter_t* smaFilter = SMAF_Create();
   volatile uint16_t temp{};
 
   // start timer
@@ -251,7 +251,7 @@ void SMAST(void)
 //  =--- EWMA Struct Test ---=  
 void EWMAST(void)
 {
-  EFilter_t* ewmaFilter = EWMA_Create(gAlpha);
+  EWMA_Filter_t* ewmaFilter = EWMA_Create(gAlpha);
   volatile uint16_t temp{};
 
   // start timer

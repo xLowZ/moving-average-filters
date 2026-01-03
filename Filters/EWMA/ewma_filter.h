@@ -78,17 +78,17 @@ extern "C" {
 // ========================================================================
 //  =--- Typedefs ---=   
 
-typedef struct ExponentialMovingAverageFilter_s Filter_t;
+typedef struct ExponentialMovingAverageFilter_s EWMA_Filter_t;
 
 // ========================================================================
 //  =--- Public Functions Declarations ---=   
 
-Filter_t* EWMA_Create   (uint8_t alpha);
-uint16_t  EWMA_GetValue (const Filter_t* filter);
-void      EWMA_Update   (Filter_t* filter, uint16_t sample);
-void      EWMA_SetAlpha (Filter_t* filter, uint8_t newAlpha);
-void      EWMA_Reset    (Filter_t* filter);
-void      EWMA_Release  (Filter_t** filter);
+EWMA_Filter_t* EWMA_Create   (uint8_t alpha);
+uint16_t       EWMA_GetValue (const EWMA_Filter_t* filter);
+void           EWMA_Update   (EWMA_Filter_t* filter, uint16_t sample);
+void           EWMA_SetAlpha (EWMA_Filter_t* filter, uint8_t newAlpha);
+void           EWMA_Reset    (EWMA_Filter_t* filter);
+void           EWMA_Release  (EWMA_Filter_t** filter);
 
 #ifdef __cplusplus
 }

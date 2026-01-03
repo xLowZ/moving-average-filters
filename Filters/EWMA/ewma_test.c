@@ -8,8 +8,8 @@ void test_ewma_filter(void)
 {
     int i;
     /* Test with different alpha values */
-    Filter_t* fast_filter = EWMA_Create(192); /* Light filtering */
-    Filter_t* slow_filter = EWMA_Create(64);  /* Heavy filtering */
+    EWMA_Filter_t* fast_filter = EWMA_Create(192); /* Light filtering */
+    EWMA_Filter_t* slow_filter = EWMA_Create(64);  /* Heavy filtering */
     
     /* Update with step input */
     for(i = 0; i < 10; i++) 
@@ -45,7 +45,7 @@ void test_ewma_filter(void)
     TEST("EWMA GetValue After Release", EWMA_GetValue(slow_filter) == 0);
 
     /* Ensure we can create a new filter after releasing one */
-    Filter_t* new_filter = EWMA_Create(128);
+    EWMA_Filter_t* new_filter = EWMA_Create(128);
     
     TEST("EWMA Reuse After Release", new_filter != NULL);
 
